@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>ירדתי 25 ק״ג — עכשיו תורך | יהב ברזני</title>
+    <meta name="description" content="מאמן כושר ותזונה אונליין שעבר את זה בעצמו. תוכנית אימונים אישית עם תפריט תזונה מותאם לגברים שרוצים תוצאות אמיתיות. הצטרף עכשיו ותפסיק לוותר.">
+    <meta name="keywords" content="כושר ובריאות, תפריט תזונה, מאמן כושר עם תפריט תזונה, תוכנית אימונים לחיילים משוחררים, ירידה במשקל לגברים">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: '21a19dbb-8318-4cde-9e02-5324d7cffd3c',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+    <meta property="og:title" content="ירדתי 25 ק״ג — עכשיו תורך | יהב ברזני">
+    <meta property="og:description" content="מאמן כושר ותזונה אונליין שעבר את זה בעצמו. תוכנית אימונים אישית עם תפריט תזונה מותאם לגברים שרוצים תוצאות אמיתיות. הצטרף עכשיו ותפסיק לוותר.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ירדתי 25 ק״ג — עכשיו תורך | יהב ברזני">
+    <meta name="twitter:description" content="מאמן כושר ותזונה אונליין שעבר את זה בעצמו. תוכנית אימונים אישית עם תפריט תזונה מותאם לגברים שרוצים תוצאות אמיתיות. הצטרף עכשיו ותפסיק לוותר.">
+    <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: var(--text-dark, #333) !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+      [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 10px !important; padding-right: 28px !important; }
+      .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus (exclude catalog sub-menus that use <a> children instead of <li>) */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))):not(:has(> a)), .sub-menu:not(:has(li)):not(:has(> a)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .navbar .sub-menu.mobile-expanded, .nav-menu .sub-menu.mobile-expanded, #navMenu .sub-menu.mobile-expanded { max-height: none !important; overflow-y: visible !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; position: relative !important; min-height: 44px !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; min-width: 0 !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; min-width: 0 !important; padding: 0 !important; line-height: inherit !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu, .navbar li:has(.sub-menu) > .sub-menu, #navMenu li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: auto !important; background: transparent !important; border: none !important; cursor: pointer !important; color: var(--text-light) !important; position: static !important; flex-shrink: 0 !important; align-self: stretch !important; z-index: 2 !important; padding: 0 !important; margin: 0 !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; color: var(--text-light) !important; white-space: normal !important; }
+        .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+        [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 0 !important; padding-right: 28px !important; }
+        .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+        .nav-menu.active, #navMenu.active { max-width: 100vw !important; overflow-x: hidden !important; box-sizing: border-box !important; }
+        .navbar .sub-menu li a, nav.navbar .sub-menu li a, .zappy-products-dropdown .sub-menu a { color: var(--text-light) !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+
+    <style id="zappy-widget-visibility">
+      #mic-access-tool-general-button, .mic-access-tool-general-button,
+      #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+      ._access-icon, #mic-access-tool-box, .mic-access-tool-box,
+      #mic-init-access-tool #mic-access-tool-box, div[id*="mic-access-tool-box"], ._access-menu {
+        display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;
+      }
+    </style>
+</head>
+<body>
+
+  <nav class="navbar" dir="rtl">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+
+  <button class="phone-header-btn" data-phone="" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+
+  <div class="nav-container">
+    <div class="nav-right-group"><div class="nav-brand">
+      <a href="/" class="logo-link">
+        <img src="/assets/logo.webp" alt="יהב ברזני" class="logo">
+      </a>
+    </div><ul class="nav-menu" id="navMenu"><li><a href="#problems">אתגרים</a></li><li><a href="#services">שירותים</a></li><li><a href="#about">אודות</a></li><li><a href="#success-stories">סיפורי הצלחה</a></li><li><a href="#stats">נתונים</a></li></ul></div>
+
+    
+
+    <div class="nav-cta-container">
+      <a href="#cta" class="nav-cta-btn">צור קשר</a>
+    </div>
+  </div>
+</nav>
+<script>
+
+// Navbar Mobile Menu Toggle and Contrast Fix
+(function() {
+  // Use 'load' event instead of 'DOMContentLoaded' to ensure we run AFTER all other scripts
+  window.addEventListener('load', function() {
+    
+    // FIX MOBILE BUTTON CONTRAST
+    // Detect navbar background color and apply contrasting color to mobile buttons
+    const navbar = document.querySelector('.navbar, nav, header');
+    if (!navbar) {
+      console.log('[Navbar] Navbar element not found');
+      return;
+    }
+    
+    // DECLARE VARIABLES EARLY to avoid Temporal Dead Zone errors
+    // These are used in multiple places below
+    let mobileToggle = document.getElementById('mobileToggle') ||
+                       document.querySelector('.mobile-toggle') ||
+                       document.querySelector('.hamburger') ||
+                       document.querySelector('.hamburger-menu') ||
+                       document.querySelector('.menu-toggle') ||
+                       document.querySelector('.burger-menu') ||
+                       document.querySelector('[aria-label="Menu"]') ||
+                       document.querySelector('[aria-label="תפריט"]');
+    
+    const phoneBtn = document.querySelector('.phone-header-btn');
+    
+    const computedStyle = window.getComputedStyle(navbar);
+    let bgColor = computedStyle.backgroundColor;
+    
+    console.log('[Navbar] Initial navbar background:', bgColor);
+    
+    // Check if background is transparent or rgba with 0 alpha
+    const isTransparent = bgColor === 'transparent' || 
+                         bgColor === 'rgba(0, 0, 0, 0)' ||
+                         (bgColor.startsWith('rgba') && bgColor.includes(', 0)'));
+    
+    if (isTransparent) {
+      // Check for background-image or gradient
+      const bgImage = computedStyle.backgroundImage;
+      if (bgImage && bgImage !== 'none') {
+        console.log('[Navbar] Navbar has background image/gradient, using dark text');
+        bgColor = 'rgb(240, 240, 240)'; // Assume light background
+      } else {
+        // Transparent navbar - check body background
+        const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+        console.log('[Navbar] Navbar transparent, using body background:', bodyBg);
+        bgColor = bodyBg;
+      }
+    }
+    
+    // Calculate luminance to determine if background is light or dark
+    const rgb = bgColor.match(/\d+/g);
+    if (rgb && rgb.length >= 3) {
+      const r = parseInt(rgb[0]);
+      const g = parseInt(rgb[1]);
+      const b = parseInt(rgb[2]);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      
+      // Mobile button colors are set by Claude's AI-generated CSS (same as .nav-menu a)
+      // No dynamic color overrides needed - colors come from the generated navbar CSS
+      console.log('[Navbar] Mobile button colors preserved from Claude CSS (luminance:', luminance.toFixed(2) + ')');
+      
+      // FIX ICON SIZES - Ensure SVGs are properly sized and visible
+      // INJECT CRITICAL CSS TO OVERRIDE ANY CONFLICTING RULES
+      const criticalCSS = document.createElement('style');
+      criticalCSS.id = 'zappy-mobile-nav-fix';
+      const htmlLang = document.documentElement.lang || 'en';
+      const htmlDir = document.documentElement.dir || 'ltr';
+      // Check both dir attribute AND lang for RTL detection
+      // dir="rtl" is the most reliable indicator
+      const isRTL = htmlDir === 'rtl' || htmlLang === 'he' || htmlLang === 'ar';
+      
+      criticalCSS.textContent = `
+        /* Hide mobile buttons on desktop, show only on mobile */
+        @media (min-width: 769px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            display: none !important;
+          }
+        }
+        
+        /* Show and position mobile buttons correctly on mobile */
+        @media (max-width: 768px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            position: absolute !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            z-index: 1001 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 36px !important;
+            height: 36px !important;
+            border-radius: 50% !important;
+            border: none !important;
+            cursor: pointer !important;
+            padding: 6px !important;
+            background: none !important;
+            color: var(--nav-text, var(--text-light)) !important;
+          }
+          
+          /* LTR positioning (default): hamburger LEFT, phone RIGHT */
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .mobile-toggle,
+          html[dir="ltr"] .mobile-toggle {
+            left: 12px !important;
+            right: auto !important;
+          }
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .phone-header-btn,
+          html[dir="ltr"] .phone-header-btn {
+            right: 12px !important;
+            left: auto !important;
+          }
+          
+          /* RTL positioning: hamburger RIGHT, phone LEFT */
+          html[dir="rtl"] .mobile-toggle,
+          html[lang="he"] .mobile-toggle,
+          html[lang="ar"] .mobile-toggle {
+            right: 12px !important;
+            left: auto !important;
+          }
+          html[dir="rtl"] .phone-header-btn,
+          html[lang="he"] .phone-header-btn,
+          html[lang="ar"] .phone-header-btn {
+            left: 12px !important;
+            right: auto !important;
+          }
+          
+          /* CRITICAL: Ensure nav-container has min-height on mobile */
+          /* All children are positioned absolutely/fixed on mobile, so height:auto collapses to 0 */
+          .nav-container {
+            min-height: 70px !important;
+            position: relative !important;
+          }
+          
+          /* Ensure SVG icons are properly sized and inherit color */
+          .mobile-toggle svg,
+          .phone-header-btn svg {
+            width: 24px !important;
+            height: 24px !important;
+            /* Don't force display - let JavaScript control hamburger/close toggle */
+          }
+          
+          /* Reset nav-cta-container on mobile - remove desktop box-shadow/padding */
+          /* that creates a visible ghost box when CTA button is hidden */
+          .nav-cta-container {
+            box-shadow: none !important;
+            padding: 0 !important;
+          }
+          
+          /* Hide nav-cta-container entirely on mobile when there's no lang-switcher */
+          /* (only the CTA button is inside, and it's hidden on mobile) */
+          .nav-cta-container:not(:has(.lang-switcher)) {
+            display: none !important;
+          }
+          
+          /* CRITICAL: Prevent hero image fade gradient from bleeding over headline text */
+          /* The .image-fade-gradient has bottom: -30px (extends below parent) */
+          /* On mobile stacked layout, this overlaps the h1 text below the image */
+          .hero-image-column {
+            overflow: hidden !important;
+          }
+          .image-fade-gradient {
+            bottom: 0 !important;
+          }
+          
+          /* Hide desktop language switcher on mobile - hamburger menu handles it */
+          /* High specificity to override stored CSS */
+          .lang-switcher,
+          .nav-cta-container .lang-switcher,
+          .nav-container .lang-switcher,
+          .navbar .lang-switcher,
+          .navbar .nav-cta-container .lang-switcher {
+            display: none !important;
+          }
+        }
+      `;
+      
+      // Remove existing fix if present and inject new one
+      const existing = document.getElementById('zappy-mobile-nav-fix');
+      if (existing) existing.remove();
+      document.head.appendChild(criticalCSS);
+      
+      console.log('[Navbar] Critical CSS injected for mobile nav positioning');
+      
+      // ONLY apply inline positioning styles on mobile viewport
+      // On desktop, the CSS handles hiding these buttons with display: none
+      // Inline styles were breaking desktop layout by overriding CSS
+      const isMobileViewport = window.innerWidth <= 768;
+      
+      if (mobileToggle) {
+        // Icon sizing applies to all viewports for consistency
+        const hamburgerIcon = mobileToggle.querySelector('.hamburger-icon');
+        const closeIcon = mobileToggle.querySelector('.close-icon');
+        
+        if (hamburgerIcon) {
+          hamburgerIcon.style.setProperty('width', '24px', 'important');
+          hamburgerIcon.style.setProperty('height', '24px', 'important');
+          hamburgerIcon.style.setProperty('display', 'block', 'important'); // Show hamburger by default
+        }
+        if (closeIcon) {
+          closeIcon.style.setProperty('width', '24px', 'important');
+          closeIcon.style.setProperty('height', '24px', 'important');
+          closeIcon.style.setProperty('display', 'none', 'important'); // Hide close icon by default
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          mobileToggle.style.setProperty('position', 'absolute', 'important');
+          mobileToggle.style.setProperty('top', '50%', 'important');
+          mobileToggle.style.setProperty('transform', 'translateY(-50%)', 'important');
+          mobileToggle.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          
+          console.log('[Navbar] Mobile toggle positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          mobileToggle.style.removeProperty('position');
+          mobileToggle.style.removeProperty('top');
+          mobileToggle.style.removeProperty('transform');
+          mobileToggle.style.removeProperty('z-index');
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared mobile toggle inline positioning');
+        }
+      }
+      
+      if (phoneBtn) {
+        // Icon sizing applies to all viewports
+        const phoneIcon = phoneBtn.querySelector('svg');
+        if (phoneIcon) {
+          phoneIcon.style.width = '24px';
+          phoneIcon.style.height = '24px';
+          phoneIcon.setAttribute('width', '24');
+          phoneIcon.setAttribute('height', '24');
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          phoneBtn.style.setProperty('position', 'absolute', 'important');
+          phoneBtn.style.setProperty('top', '50%', 'important');
+          phoneBtn.style.setProperty('transform', 'translateY(-50%)', 'important');
+          phoneBtn.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          
+          console.log('[Navbar] Phone button positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          phoneBtn.style.removeProperty('position');
+          phoneBtn.style.removeProperty('top');
+          phoneBtn.style.removeProperty('transform');
+          phoneBtn.style.removeProperty('z-index');
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared phone button inline positioning');
+        }
+      }
+    } else {
+      console.log('[Navbar] Could not parse background color:', bgColor);
+    }
+    
+    // MOBILE MENU TOGGLE
+    // Re-query in case DOM changed (mobileToggle already declared at top of function)
+    mobileToggle = document.getElementById('mobileToggle') ||
+                   document.querySelector('.mobile-toggle') ||
+                   document.querySelector('.hamburger') ||
+                   document.querySelector('.hamburger-menu') ||
+                   document.querySelector('.menu-toggle') ||
+                   document.querySelector('.burger-menu') ||
+                   document.querySelector('[aria-label="Menu"]') ||
+                   document.querySelector('[aria-label="תפריט"]');
+    
+    // EXPANDED SEARCH: Find nav menu by ID or class
+    const navMenu = document.getElementById('navMenu') ||
+                  document.querySelector('.nav-menu') ||
+                  document.querySelector('.nav-links') ||
+                  document.querySelector('nav ul:not(.submenu)');
+    
+    if (!mobileToggle || !navMenu) {
+      console.log('[Navbar] Mobile toggle or menu not found:', { toggle: !!mobileToggle, menu: !!navMenu });
+      return;
+    }
+    
+    // Ensure navMenu has ID for CSS targeting
+    if (!navMenu.id) {
+      navMenu.id = 'navMenu';
+    }
+    
+    console.log('[Navbar] Initializing mobile menu...');
+    
+    // Remove any existing event listeners by cloning the button
+    const newToggle = mobileToggle.cloneNode(true);
+    mobileToggle.parentNode.replaceChild(newToggle, mobileToggle);
+    
+    // Toggle menu on button click - use newToggle now
+    newToggle.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const hamburgerIcon = this.querySelector('.hamburger-icon');
+      const closeIcon = this.querySelector('.close-icon');
+      const isActive = navMenu.classList.contains('active');
+      
+      if (isActive) {
+        // Close menu
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed');
+      } else {
+        // Open menu
+        navMenu.classList.add('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'none', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'block', 'important');
+        document.body.style.overflow = 'hidden';
+        console.log('[Navbar] Menu opened');
+      }
+    });
+    
+    // Close menu when clicking nav links (but NOT dropdown toggles)
+    const navLinks = navMenu.querySelectorAll('a');
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        // Don't close if it's a dropdown child (unless it's a real navigation link)
+        if (this.getAttribute('href') === '#') return;
+        
+        const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+        const closeIcon = newToggle.querySelector('.close-icon');
+        
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed (link clicked)');
+      });
+    });
+    
+    // DROPDOWN MENU TOGGLE (for mobile and touch devices)
+    var dropdownToggles = navMenu.querySelectorAll('.dropdown-toggle');
+    dropdownToggles.forEach(function(toggle) {
+      toggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var parent = this.closest('.nav-dropdown');
+        if (!parent) return;
+        
+        // Close other open dropdowns at the same level
+        var siblings = parent.parentNode.querySelectorAll('.nav-dropdown.open');
+        siblings.forEach(function(sib) {
+          if (sib !== parent) sib.classList.remove('open');
+        });
+        
+        parent.classList.toggle('open');
+        console.log('[Navbar] Dropdown toggled:', parent.classList.contains('open') ? 'open' : 'closed');
+      });
+    });
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.nav-dropdown')) {
+        var openDropdowns = document.querySelectorAll('.nav-dropdown.open');
+        openDropdowns.forEach(function(dd) { dd.classList.remove('open'); });
+      }
+    });
+    
+    console.log('[Navbar] Dropdown handlers initialized for ' + dropdownToggles.length + ' dropdowns');
+    
+    // Phone button functionality (phoneBtn already declared at top of function)
+    if (phoneBtn) {
+      phoneBtn.addEventListener('click', function() {
+        // Get phone number from placeholder in page or use default
+        const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+        const phoneNumber = phoneLinks.length > 0 
+          ? phoneLinks[0].getAttribute('href').replace('tel:', '')
+          : '[business_phone]';
+        
+        window.location.href = 'tel:' + phoneNumber;
+        console.log('[Navbar] Phone button clicked');
+      });
+    }
+    
+    console.log('[Navbar] Mobile menu initialized successfully');
+    
+    // === WHATSAPP BUTTON VISIBILITY FIX ===
+    // Ensure WhatsApp floating button is hidden on desktop and visible on mobile
+    // IMPORTANT: Only target the floating button by its class, NOT generic wa.me links
+    const handleWhatsAppVisibility = function() {
+      const whatsappBtn = document.querySelector('.whatsapp-float');
+      if (whatsappBtn) {
+        const isDesktop = window.innerWidth >= 769;
+        if (isDesktop) {
+          whatsappBtn.style.setProperty('display', 'none', 'important');
+          whatsappBtn.style.setProperty('visibility', 'hidden', 'important');
+          whatsappBtn.style.setProperty('opacity', '0', 'important');
+          whatsappBtn.style.setProperty('pointer-events', 'none', 'important');
+          console.log('[WhatsApp] Button hidden on desktop');
+        } else {
+          whatsappBtn.style.removeProperty('display');
+          whatsappBtn.style.removeProperty('visibility');
+          whatsappBtn.style.removeProperty('opacity');
+          whatsappBtn.style.removeProperty('pointer-events');
+          console.log('[WhatsApp] Button visible on mobile');
+        }
+      }
+    };
+    
+    // Run on load
+    handleWhatsAppVisibility();
+    
+    // Run on resize with debouncing
+    let resizeTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(handleWhatsAppVisibility, 100);
+    });
+  });
+})();
+
+</script>
+  
+  <main>
+    <section id="hero" class="index-hero-section" data-layout-spec="בית-hero" dir="rtl" data-hero-type="fullscreen-scrim">
+  <!-- Background Image -->
+  <div class="index-hero-bg">
+    <img data-hero-bg="true" data-placeholder="index-hero-image-1" data-context="Cinematic documentary-style outdoor fitness scene: a determined Israeli man in his late 20s-30s training intensely at sunrise, doing push-ups or running on rough terrain, wearing simple athletic clothes, natural golden-hour light casting long shadows, raw and gritty atmosphere, not a polished gym commercial, realistic and emotionally grounded, wide landscape composition suitable for full-bleed hero background" width="1440" height="900" src="/assets/site-index-hero-image-1.webp" alt="גבר מתאמן בחוץ בשעת הזריחה">
+  </div>
+
+  <!-- Scrim Overlay -->
+  <div class="index-hero-scrim" aria-hidden="true"></div>
+
+  <!-- Decorative: Orange Route Line -->
+  <svg class="index-hero-deco-route" data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 60 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <polyline points="30,0 10,80 50,140 15,220 45,300 20,380 35,420" fill="none" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"></polyline>
+    <circle cx="30" cy="0" r="4" fill="#FF6B35" opacity="0.8"></circle>
+    <circle cx="35" cy="420" r="4" fill="#FF6B35" opacity="0.8"></circle>
+  </svg>
+
+  <!-- Decorative: Tactical Crosshair Marker -->
+  <svg class="index-hero-deco-crosshair" data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="30" cy="30" r="18" fill="none" stroke="#FF6B35" stroke-width="1.5" opacity="0.8"></circle>
+    <line x1="30" y1="8" x2="30" y2="22" stroke="#FF6B35" stroke-width="1.5" opacity="0.8"></line>
+    <line x1="30" y1="38" x2="30" y2="52" stroke="#FF6B35" stroke-width="1.5" opacity="0.8"></line>
+    <line x1="8" y1="30" x2="22" y2="30" stroke="#FF6B35" stroke-width="1.5" opacity="0.8"></line>
+    <line x1="38" y1="30" x2="52" y2="30" stroke="#FF6B35" stroke-width="1.5" opacity="0.8"></line>
+    <circle cx="30" cy="30" r="3" fill="#FF6B35" opacity="0.9"></circle>
+    <text x="38" y="14" font-family="IBM Plex Mono, monospace" font-size="7" fill="#FF6B35" opacity="0.9" letter-spacing="0.5">32.08N</text>
+  </svg>
+
+  <!-- Content -->
+  <div class="index-hero-container">
+    <div class="index-hero-content">
+
+      <!-- Mono Label -->
+      <div class="index-hero-mono-label">PHASE 01 — ONLINE COACHING</div>
+
+      <!-- H1 -->
+      <h1 class="index-hero-h1">
+        חייל משוחרר?<br>
+        רוצה לרדת במשקל<br>
+        ולהיכנס לכושר —<br>
+        <span class="index-hero-h1-accent">אבל לא מצליח להתמיד?</span>
+      </h1>
+
+      <!-- H3 Subtitle -->
+      <h3 class="index-hero-subtitle">
+        אני יהב ברזני, מאמן אונליין — עוזר לגברים לרדת במשקל, לבנות גוף חזק ולהתמיד,
+        גם אם ניסית כבר הכל ונכשלת
+      </h3>
+
+      <!-- CTAs -->
+      <div class="index-hero-ctas">
+        <a href="#contact" class="index-hero-btn-primary">
+          השאר פרטים וקבל שיחת אבחון חינם
+          <svg data-element-type="icon" data-icon-type="svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 5 5 12 12 19"></polyline></svg>
+        </a>
+        <a href="#process" class="index-hero-btn-secondary">
+          איך הליווי עובד
+        </a>
+      </div>
+
+      <!-- Proof Strip -->
+      <div class="index-hero-proof">
+        <div class="index-hero-proof-badge">
+          <span class="index-hero-proof-num">25 ק״ג</span>
+          <span class="index-hero-proof-desc">הירידה האישית שלי</span>
+        </div>
+        <div class="index-hero-proof-divider" aria-hidden="true"></div>
+        <div class="index-hero-proof-badge">
+          <span class="index-hero-proof-num">15 ק״ג</span>
+          <span class="index-hero-proof-desc">לקוח ב-4 חודשים</span>
+        </div>
+        <div class="index-hero-proof-divider" aria-hidden="true"></div>
+        <div class="index-hero-proof-badge">
+          <span class="index-hero-proof-num">10 ק״ג</span>
+          <span class="index-hero-proof-desc">מתאמן בגיל 50</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Divider: Angled terrain-cut -->
+  <div class="index-hero-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Thin contour accent line -->
+      <polyline points="0,28 180,22 360,32 540,18 720,30 900,20 1080,34 1260,22 1440,28" fill="none" stroke="#FF6B35" stroke-width="1" opacity="0.45"></polyline>
+      <!-- Main terrain fill -->
+      <path d="M0,90 L0,30 L180,24 L360,34 L540,20 L720,32 L900,22 L1080,36 L1260,24 L1440,30 L1440,90 Z" fill="var(--bg-light)"></path>
+    </svg>
+  </div>
+
+</section>
+
+<section id="problems" class="index-problems-section" data-layout-spec="בית-problems" dir="rtl">
+  <!-- Topographic texture overlay -->
+  <div class="problems-topo-overlay" aria-hidden="true"></div>
+
+  <div class="problems-container">
+
+    <!-- Intro block (START/right side) -->
+    <div class="problems-intro">
+      <span class="problems-mono-label">// 01 — האתגר</span>
+      <h2 class="problems-heading">מחזור הניסיונות הנכשלים</h2>
+      <div class="problems-orange-rule" aria-hidden="true"></div>
+      <p class="problems-intro-text">רוב הגברים שמגיעים אליי עברו את אותו מסלול: שבוע של מוטיבציה גבוהה, ואז הכל מתפרק. לא יודעים מה לאכול, אוכלים לפי רגש, מתאמנים בלי מסגרת — ומוצאים את עצמם בנקודת ההתחלה שוב ושוב. הבלבול, חוסר המבנה והפסקות הקצרות אחרי שבוע חזק הם לא חולשה — הם סימן שחסר לך ליווי נכון.</p>
+      <div class="problems-brass-divider" aria-hidden="true"></div>
+      <p class="problems-sub-text">אם ניסית כבר הכל — דיאטות, אפליקציות, תוכניות אימון — ועדיין לא הגעת לתוצאות, הבעיה היא לא אתה. הבעיה היא שעשית את זה לבד.</p>
+    </div>
+
+    <!-- Pain point cards grid -->
+    <div class="problems-cards-grid">
+
+      <!-- Card 1 -->
+      <article class="problems-card problems-card--1">
+        <span class="card-mono-label">// נקודת כאב 01</span>
+        <h3 class="card-heading">לא יודע מה לאכול</h3>
+        <div class="card-accent-line" aria-hidden="true"></div>
+        <p>אלפי מאמרים, סרטונים וטיפים סותרים — ובסוף אתה אוכל מה שנוח, לא מה שעובד. בלי תפריט תזונה ברור ומותאם אישית, אין סיכוי לתוצאות אמיתיות.</p>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="problems-card problems-card--2">
+        <span class="card-mono-label">// נקודת כאב 02</span>
+        <h3 class="card-heading">מתחיל חזק — ומפסיק אחרי שבוע</h3>
+        <div class="card-accent-line" aria-hidden="true"></div>
+        <p>המוטיבציה בשיא ביום הראשון. עד יום שמיני — נעלמת. זה לא חוסר רצון, זה חוסר מבנה. מוטיבציה לבד לא מחזיקה לאורך זמן — משמעת ומעקב כן.</p>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="problems-card problems-card--3">
+        <span class="card-mono-label">// נקודת כאב 03</span>
+        <h3 class="card-heading">אין מסגרת אמיתית</h3>
+        <div class="card-accent-line" aria-hidden="true"></div>
+        <p>אחרי השחרור, הצבא לא מחזיק לך את הלוח זמנים. פתאום הכל פתוח, וקשה לבנות שגרת כושר ובריאות מאפס. בלי תוכנית אימונים מובנית — הימים מתחלפים בלי התקדמות.</p>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="problems-card problems-card--4">
+        <span class="card-mono-label">// נקודת כאב 04</span>
+        <h3 class="card-heading">אכילה רגשית</h3>
+        <div class="card-accent-line" aria-hidden="true"></div>
+        <p>לחץ, שעמום, עייפות — ואתה מוצא את עצמך מול המקרר. אכילה לפי רגש מפוצצת כל תוכנית. ללא כלים מנטליים ותמיכה אמיתית, המעגל הזה לא נשבר לבד.</p>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="problems-card problems-card--5">
+        <span class="card-mono-label">// נקודת כאב 05</span>
+        <h3 class="card-heading">מתאמן קשה — בלי תוצאות</h3>
+        <div class="card-accent-line" aria-hidden="true"></div>
+        <p>שעות בחדר כושר, זיעה, כאבים — ואחרי חודש המשקל לא זז. כשהאימון לא מסונכרן עם התזונה ועם המטרה שלך, המאמץ הולך לאיבוד. עבודה קשה בלי כיוון נכון היא רק עייפות.</p>
+      </article>
+
+      <!-- Cyan route-map panel (decorative, peeks from end-bottom) -->
+      <div class="problems-routemap-panel" aria-hidden="true">
+        <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 260 320" xmlns="http://www.w3.org/2000/svg" width="260" height="320">
+          <!-- Grid lines -->
+          <line x1="0" y1="40" x2="260" y2="40" stroke="rgba(110,193,228,0.3)" stroke-width="1"></line>
+          <line x1="0" y1="80" x2="260" y2="80" stroke="rgba(110,193,228,0.3)" stroke-width="1"></line>
+          <line x1="0" y1="120" x2="260" y2="120" stroke="rgba(110,193,228,0.3)" stroke-width="1"></line>
+          <line x1="0" y1="160" x2="260" y2="160" stroke="rgba(110,193,228,0.3)" stroke-width="1"></line>
+          <line x1="0" y1="200" x2="260" y2="200" stroke="rgba(110,193,228,0.3)" stroke-width="1"></line>
+          <line x1="0" y1="240" x2="260" y2="240" stroke="rgba(110,193,228,0.3)" stroke-width="1"></line>
+          <line x1="0" y1="280" x2="260" y2="280" stroke="rgba(110,193,228,0.3)" stroke-width="1"></line>
+          <line x1="40" y1="0" x2="40" y2="320" stroke="rgba(110,193,228,0.3)" stroke-width="1"></line>
+          <line x1="80" y1="0" x2="80" y2="320" stroke="rgba(110,193,228,0.3)" stroke-width="1"></line>
+          <line x1="120" y1="0" x2="120" y2="320" stroke="rgba(110,193,228,0.3)" stroke-width="1"></line>
+          <line x1="160" y1="0" x2="160" y2="320" stroke="rgba(110,193,228,0.3)" stroke-width="1"></line>
+          <line x1="200" y1="0" x2="200" y2="320" stroke="rgba(110,193,228,0.3)" stroke-width="1"></line>
+          <!-- Route path -->
+          <polyline points="200,20 200,80 120,80 120,160 60,160 60,260 160,260 160,300" fill="none" stroke="rgba(255,107,53,0.7)" stroke-width="2.5" stroke-dasharray="6,4"></polyline>
+          <!-- Waypoint markers -->
+          <circle cx="200" cy="20" r="5" fill="rgba(255,107,53,0.8)"></circle>
+          <circle cx="120" cy="80" r="4" fill="rgba(110,193,228,0.8)"></circle>
+          <circle cx="60" cy="160" r="4" fill="rgba(110,193,228,0.8)"></circle>
+          <circle cx="160" cy="260" r="5" fill="rgba(255,107,53,0.8)"></circle>
+          <!-- Coordinate labels -->
+          <text x="210" y="18" font-size="8" fill="rgba(110,193,228,0.7)" font-family="monospace">32.08N</text>
+          <text x="128" y="78" font-size="8" fill="rgba(110,193,228,0.7)" font-family="monospace">34.77E</text>
+          <text x="22" y="158" font-size="8" fill="rgba(110,193,228,0.7)" font-family="monospace">WP-03</text>
+          <text x="168" y="258" font-size="8" fill="rgba(110,193,228,0.7)" font-family="monospace">TARGET</text>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom torn-paper divider -->
+  <div class="problems-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,70 L0,28 L18,35 L34,22 L52,32 L70,18 L88,30 L108,16 L126,28 L144,14 L162,26 L182,12 L200,24 L218,10 L238,22 L256,8 L274,20 L292,14 L312,26 L330,10 L350,22 L368,16 L388,28 L406,12 L424,24 L444,8 L462,20 L480,14 L500,26 L520,10 L540,22 L558,16 L578,28 L596,12 L616,24 L634,8 L654,20 L672,14 L692,26 L710,10 L730,22 L748,16 L768,28 L786,12 L806,24 L824,8 L844,20 L862,14 L882,26 L900,10 L920,22 L938,16 L958,28 L976,12 L996,24 L1014,8 L1034,20 L1052,14 L1072,26 L1090,10 L1110,22 L1128,16 L1148,28 L1166,12 L1184,24 L1200,18 L1200,70 Z" fill="var(--bg-dark)"></path>
+    </svg>
+  </div>
+</section>
+
+<section id="services" class="index-services-section" data-layout-spec="בית-services" dir="rtl">
+  <!-- Decorative background texture -->
+  <div class="index-services-texture" aria-hidden="true"></div>
+
+  <!-- Decorative faded text motif -->
+  <div class="index-services-bg-text" aria-hidden="true">NO EXCUSES</div>
+
+  <div class="index-services-container">
+    <!-- START column: content -->
+    <div class="index-services-content">
+
+      <!-- Mono route label -->
+      <div class="index-services-route-label">phase 02 / הליווי</div>
+
+      <!-- Section heading -->
+      <h2 class="index-services-heading">מה מקבלים<br><span class="index-services-heading-accent">בליווי שלי</span></h2>
+      <p class="index-services-subtext">לא קובצי PDF גנריים. תהליך אדפטיבי עם אחריות אישית — מותאם בדיוק למקום שבו אתה נמצא עכשיו.</p>
+
+      <!-- Checklist -->
+      <ul class="index-services-checklist">
+        <li class="index-services-check-item">
+          <span class="index-services-check-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="9" stroke="#FF6B35" stroke-width="1.5"></circle><path d="M6 10.5L8.5 13L14 7.5" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+          <div class="index-services-check-content">
+            <h3 class="index-services-check-title">תוכנית אימונים מותאמת אישית</h3>
+            <p class="index-services-check-desc">תוכנית אימונים לחיילים משוחררים ולכל גבר — בנויה סביב הזמן, הציוד והרמה שלך.</p>
+          </div>
+        </li>
+        <li class="index-services-check-item">
+          <span class="index-services-check-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="9" stroke="#FF6B35" stroke-width="1.5"></circle><path d="M6 10.5L8.5 13L14 7.5" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+          <div class="index-services-check-content">
+            <h3 class="index-services-check-title">תפריט תזונה ברור לפי מטרה</h3>
+            <p class="index-services-check-desc">תפריט תזונה מסודר, מציאותי, שמתאים לחיים שלך — לא לחיים של מישהו אחר.</p>
+          </div>
+        </li>
+        <li class="index-services-check-item">
+          <span class="index-services-check-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="9" stroke="#FF6B35" stroke-width="1.5"></circle><path d="M6 10.5L8.5 13L14 7.5" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+          <div class="index-services-check-content">
+            <h3 class="index-services-check-title">מעקב יומי אחר ההתקדמות</h3>
+            <p class="index-services-check-desc">כל יום מדווח, כל שבוע נבדק — כי בלי מעקב אין כיוון ואין תוצאות.</p>
+          </div>
+        </li>
+        <li class="index-services-check-item">
+          <span class="index-services-check-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="9" stroke="#FF6B35" stroke-width="1.5"></circle><path d="M6 10.5L8.5 13L14 7.5" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+          <div class="index-services-check-content">
+            <h3 class="index-services-check-title">זמינות מלאה בוואטסאפ</h3>
+            <p class="index-services-check-desc">שאלה, ספק, יום קשה — אני כאן. לא רובוט, לא תגובה אוטומטית.</p>
+          </div>
+        </li>
+        <li class="index-services-check-item">
+          <span class="index-services-check-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="9" stroke="#FF6B35" stroke-width="1.5"></circle><path d="M6 10.5L8.5 13L14 7.5" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+          <div class="index-services-check-content">
+            <h3 class="index-services-check-title">שינויים תוך כדי התהליך</h3>
+            <p class="index-services-check-desc">החיים משתנים — התוכנית מסתגלת. אין תוכנית קשיחה שתוביל לוויתור.</p>
+          </div>
+        </li>
+        <li class="index-services-check-item">
+          <span class="index-services-check-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="9" stroke="#FF6B35" stroke-width="1.5"></circle><path d="M6 10.5L8.5 13L14 7.5" stroke="#FF6B35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </span>
+          <div class="index-services-check-content">
+            <h3 class="index-services-check-title">תמיכה מנטלית אמיתית</h3>
+            <p class="index-services-check-desc">כי הראש הוא המכשול הגדול ביותר — ואני יודע איך לעבוד איתו, לא נגדו.</p>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Mid-page CTA -->
+      <div class="index-services-cta-wrap">
+        <a href="#contact" class="index-services-cta-btn">
+          <span>השאר פרטים וקבל שיחת אבחון חינם</span>
+          <svg data-element-type="icon" data-icon-type="svg" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+        <p class="index-services-cta-note">ללא עלות. ללא התחייבות. רק סדר.</p>
+      </div>
+    </div>
+
+    <!-- END column: visual -->
+    <div class="index-services-visual">
+      <!-- Warm paper backplate top-end corner -->
+      <div class="index-services-paper-plate index-services-paper-plate--top" aria-hidden="true"></div>
+
+      <!-- Documentary image -->
+      <figure class="index-services-figure">
+        <img data-placeholder="index-services-image-1" data-context="A focused Israeli male fitness coach in his late 20s reviewing progress on a smartphone, surrounded by meal prep containers and handwritten workout notes on a wooden desk. Documentary-style, moody natural lighting, deep navy and warm paper tones, editorial fitness photography, close-up details of food prep and training journal visible." width="560" height="780" src="/assets/site-index-services-image-1.webp" alt="יהב ברזני סוקר תוכנית אימונים ותפריט תזונה עם לקוח" class="index-services-img">
+        <!-- Motion blur accent overlay -->
+        <div class="index-services-img-blur" aria-hidden="true"></div>
+      </figure>
+
+      <!-- Warm paper backplate bottom-start corner -->
+      <div class="index-services-paper-plate index-services-paper-plate--bottom" aria-hidden="true"></div>
+
+      <!-- Tactical coordinate tag -->
+      <div class="index-services-coord-tag" aria-hidden="true">
+        <svg data-no-icon-edit="true" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="7" y1="0" x2="7" y2="14" stroke="#F5A623" stroke-width="1.5"></line><line x1="0" y1="7" x2="14" y2="7" stroke="#F5A623" stroke-width="1.5"></line><circle cx="7" cy="7" r="3" stroke="#F5A623" stroke-width="1.2"></circle></svg>
+        <span>32.08°N / 34.78°E</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom diagonal divider -->
+  <div class="index-services-divider-wrapper">
+    <!-- Brass accent line -->
+    <div class="index-services-brass-line" aria-hidden="true"></div>
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 L0,55 L1200,20 L1200,80 Z" fill="var(--bg-light)"></path>
+    </svg>
+  </div>
+</section>
+
+<section id="about" class="index-about-section" data-layout-spec="בית-about" dir="rtl">
+  <!-- Topographic grain texture overlay -->
+  <div class="index-about-texture" aria-hidden="true"></div>
+
+  <div class="index-about-container">
+    <!-- Main asymmetric grid: text (right) + imagery (left) -->
+    <div class="index-about-grid">
+
+      <!-- TEXT COLUMN (right/start) -->
+      <div class="index-about-text-col">
+        <!-- Chapter micro-label -->
+        <span class="index-about-chapter-label">הסיפור שלי</span>
+
+        <h2 class="index-about-heading">לא מאמן שמסביר מהצד —<br>אני הייתי במקום שלך</h2>
+
+        <p class="index-about-body">ניסיתי תוכניות, פתחתי אפליקציות, התחלתי ונפלתי שוב ושוב. הגוף השתנה, הדימוי עצמי לא. ידעתי שמשהו חייב להשתנות — לא רק בצלחת, אלא בראש.</p>
+
+        <p class="index-about-body">אחרי שחרור מהצבא, בלי מסגרת ובלי כיוון, הצלחתי לרדת <strong>25 ק"ג</strong> ולבנות גוף שאני גאה בו. לא בזכות שיטה קסומה — אלא בגלל שהבנתי שהשינוי הוא פיזי ומנטלי גם יחד, לא רק יעד קלורי.</p>
+
+        <!-- Oversized numeric marker -->
+        <div class="index-about-numeric-marker" aria-label="ירידה של 25 קילוגרם">
+          <span class="index-about-num-outline">25</span>
+          <span class="index-about-num-unit">ק"ג</span>
+          <span class="index-about-num-label">ירידה אישית</span>
+        </div>
+
+        <!-- Brass accent rule -->
+        <div class="index-about-rule" aria-hidden="true"></div>
+
+        <!-- Trust bullets -->
+        <ul class="index-about-bullets">
+          <li class="index-about-bullet-item">
+            <span class="index-about-bullet-icon" aria-hidden="true">
+              <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"></circle>
+                <path d="M6 10.5l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <div class="index-about-bullet-content">
+              <strong>אמפתיה אמיתית</strong>
+              <span>עברתי את אותם כישלונות — אני לא שופט, אני מבין</span>
+            </div>
+          </li>
+          <li class="index-about-bullet-item">
+            <span class="index-about-bullet-icon" aria-hidden="true">
+              <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"></circle>
+                <path d="M6 10.5l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <div class="index-about-bullet-content">
+              <strong>ישירות ללא עיגולים</strong>
+              <span>אגיד לך בדיוק מה לעשות, בלי ניחושים ובלי עצות כלליות</span>
+            </div>
+          </li>
+          <li class="index-about-bullet-item">
+            <span class="index-about-bullet-icon" aria-hidden="true">
+              <svg data-element-type="icon" data-icon-type="svg" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"></circle>
+                <path d="M6 10.5l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <div class="index-about-bullet-content">
+              <strong>מהפקרות לתוצאות</strong>
+              <span>יודע בדיוק איך לקחת מישהו בלי משמעת ולהוביל אותו להצלחה</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- IMAGE COLUMN (left/end) -->
+      <div class="index-about-image-col">
+        <!-- Layered image composition -->
+        <div class="index-about-image-stack">
+          <!-- Main portrait image -->
+          <figure class="index-about-img-main">
+            <img data-placeholder="index-about-image-1" data-context="A confident Israeli fitness coach, Yahav Brazani, standing in a gym with a serious yet approachable expression. Athletic build showing visible transformation results. Wearing a fitted dark t-shirt. Documentary-style photography with warm, slightly desaturated tones. Strong directional lighting from the side. Professional fitness portrait." width="480" height="600" src="/assets/site-index-about-image-1.webp" alt="יהב ברזני מאמן כושר ובריאות">
+            <!-- Cyan wash overlay on main image -->
+            <div class="index-about-img-cyan-wash" aria-hidden="true"></div>
+          </figure>
+
+          <!-- Secondary training moment tile -->
+          <figure class="index-about-img-secondary">
+            <img data-placeholder="index-about-image-2" data-context="Intense gym training moment showing a man lifting weights or doing a heavy compound exercise. Documentary-style action shot with dramatic lighting. Warm tones, slightly gritty, authentic effort visible. Shows the transformation journey and discipline." width="220" height="260" src="/assets/site-index-about-image-2.webp" alt="רגע אימון ושינוי">
+            <!-- Brass border accent -->
+            <div class="index-about-img-brass-border" aria-hidden="true"></div>
+          </figure>
+
+          <!-- Decorative route-line motif -->
+          <svg class="index-about-route-line" data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 60 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 0 L30 60 L10 90 L50 130 L20 170 L40 210 L30 300" stroke="#FF6B35" stroke-width="2" stroke-dasharray="6 4" opacity="0.6"></path>
+            <circle cx="30" cy="60" r="4" fill="#FF6B35" opacity="0.7"></circle>
+            <circle cx="10" cy="90" r="3" fill="#FF6B35" opacity="0.5"></circle>
+            <circle cx="50" cy="130" r="3" fill="#FF6B35" opacity="0.5"></circle>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom contour divider -->
+  <div class="index-about-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,90 L0,45 Q80,30 160,48 T320,38 Q400,28 480,44 T640,36 Q720,26 800,42 T960,34 Q1040,24 1120,40 T1200,32 L1200,90 Z" fill="var(--bg-light)"></path>
+      <path d="M0,90 L0,58 Q100,50 200,62 T400,54 Q500,48 600,58 T800,52 Q900,46 1000,56 T1200,50 L1200,90 Z" fill="var(--bg-light)" opacity="0.5"></path>
+    </svg>
+  </div>
+</section>
+
+<section id="success-stories" class="index-success-stories-section" data-layout-spec="בית-success-stories" dir="rtl">
+  <!-- Grain texture overlay -->
+  <div class="iss-grain-overlay" aria-hidden="true"></div>
+
+  <!-- Section intro -->
+  <div class="iss-container">
+    <div class="iss-intro">
+      <span class="iss-mono-tag">// הוכחה אמיתית</span>
+      <h2 class="iss-heading">תוצאות שמדברות בעד עצמן</h2>
+      <p class="iss-subheading">כאן לא מוכרים חלומות — מציגים עובדות. כל סיפור הוא אדם אמיתי שהחליט לעשות שינוי ולא הסתפק בפחות.</p>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="iss-cards-grid">
+
+      <!-- Card 1 — Coach's own story -->
+      <article class="iss-card iss-card--side">
+        <div class="iss-card-image-wrap">
+          <img data-placeholder="index-success-stories-image-1" data-context="Before and after transformation of Israeli male fitness coach Yahav Brazani, documentary style split image showing a heavier version on the right and a lean athletic version on the left, warm natural lighting, authentic non-glossy photography, dark navy background" width="600" height="400" src="/assets/site-index-success-stories-image-1.webp" alt="יהב ברזני — ירידה של 25 ק״ג" class="iss-card-img">
+          <div class="iss-result-badge">−25 <span>ק״ג</span></div>
+        </div>
+        <div class="iss-card-body">
+          <span class="iss-mono-label">// הסיפור שלי</span>
+          <h3 class="iss-card-title">יהב ברזני — המסע שהתחיל הכל</h3>
+          <div class="iss-card-meta">
+            <span class="iss-meta-item"><i class="fa-solid fa-clock" aria-hidden="true"></i> תהליך מתמשך</span>
+            <span class="iss-meta-item"><i class="fa-solid fa-user" aria-hidden="true"></i> מאמן כושר ותזונה</span>
+          </div>
+          <blockquote class="iss-quote">
+            <p>"ניסיתי הכל — דיאטות, אימונים, הבטחות לעצמי. כל פעם נפלתי חזרה. עד שהבנתי שהבעיה לא הייתה הרצון — הייתה המערכת. בניתי לעצמי מסגרת, ואחריה הכל השתנה."</p>
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- Card 2 — CENTER / ANCHOR CARD -->
+      <article class="iss-card iss-card--center">
+        <div class="iss-card-image-wrap">
+          <img data-placeholder="index-success-stories-image-2" data-context="Documentary style transformation photo of a young Israeli male client in his mid-20s, recently discharged soldier, showing visible weight loss of 15kg over 4 months, authentic before-after style, warm paper tones, confident posture, non-glossy fitness photography" width="600" height="450" src="/assets/site-index-success-stories-image-2.webp" alt="לקוח — ירידה של 15 ק״ג ב-4 חודשים" class="iss-card-img">
+          <div class="iss-result-badge iss-result-badge--orange">−15 <span>ק״ג</span></div>
+        </div>
+        <div class="iss-card-body">
+          <span class="iss-mono-label">// לקוח, גיל 24</span>
+          <h3 class="iss-card-title">4 חודשים. 15 קילוגרם. חיים חדשים.</h3>
+          <div class="iss-card-meta">
+            <span class="iss-meta-item"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> 4 חודשי ליווי</span>
+            <span class="iss-meta-item"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> חייל משוחרר</span>
+          </div>
+          <blockquote class="iss-quote">
+            <p>"לא האמנתי שאני יכול. ניסיתי לבד עשרות פעמים ותמיד ויתרתי אחרי שבועיים. עם יהב הייתה לי אחריות, מישהו שמאמין בי יותר ממה שאני מאמין בעצמי. סוף סוף הבנתי מה לאכול ואיך להתמיד."</p>
+          </blockquote>
+          <div class="iss-card-highlight">תוכנית אימונים + תפריט תזונה מותאם אישית</div>
+        </div>
+      </article>
+
+      <!-- Card 3 — Age 50 client -->
+      <article class="iss-card iss-card--side">
+        <div class="iss-card-image-wrap">
+          <img data-placeholder="index-success-stories-image-3" data-context="Documentary style transformation photo of an Israeli man around age 50, showing a 10kg weight loss, confident and healthy appearance, authentic non-glossy photography, warm natural lighting, strong posture, before-after documentary style" width="600" height="400" src="/assets/site-index-success-stories-image-3.webp" alt="לקוח בגיל 50 — ירידה של 10 ק״ג" class="iss-card-img">
+          <div class="iss-result-badge">−10 <span>ק״ג</span></div>
+        </div>
+        <div class="iss-card-body">
+          <span class="iss-mono-label">// לקוח, גיל 50</span>
+          <h3 class="iss-card-title">בגיל 50 — הוכיח לעצמו שאפשר</h3>
+          <div class="iss-card-meta">
+            <span class="iss-meta-item"><i class="fa-solid fa-clock" aria-hidden="true"></i> 5 חודשי ליווי</span>
+            <span class="iss-meta-item"><i class="fa-solid fa-fire" aria-hidden="true"></i> מאמן כושר עם תפריט תזונה</span>
+          </div>
+          <blockquote class="iss-quote">
+            <p>"אמרו לי שבגיל הזה זה כבר קשה. יהב הוכיח לי שזה לא נכון. עם מעקב יומי ותמיכה מנטלית אמיתית — הגוף שלי השתנה. הראש השתנה עוד יותר."</p>
+          </blockquote>
+        </div>
+      </article>
+
+    </div>
+    <!-- /cards grid -->
+
+    <!-- Bottom CTA strip -->
+    <div class="iss-cta-strip">
+      <p class="iss-cta-text">הסיפור הבא יכול להיות שלך</p>
+      <a href="#contact" class="iss-cta-btn">השאר פרטים לשיחת אבחון חינם <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+    </div>
+  </div>
+
+  <!-- Bottom arc divider -->
+  <div class="iss-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 L0,55 Q300,10 600,40 Q900,70 1200,25 L1200,80 Z" fill="var(--bg-dark)"></path>
+    </svg>
+  </div>
+</section>
+
+<section id="stats" class="index-stats-section" data-layout-spec="בית-stats" dir="rtl">
+  <div class="index-stats-container">
+
+    <!-- Section Header -->
+    <div class="index-stats-header">
+      <span class="index-stats-chapter-label">// הנתונים מדברים</span>
+      <h2 class="index-stats-title">למה השיטה הזו עובדת —<br>ולמה אחרות נכשלות</h2>
+    </div>
+
+    <!-- Route Line -->
+    <div class="index-stats-route-line" aria-hidden="true">
+      <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1100 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="12" x2="1100" y2="12" stroke="rgba(245,166,35,0.25)" stroke-width="1" stroke-dasharray="6 10"></line>
+        <circle cx="0" cy="12" r="4" fill="#FF6B35"></circle>
+        <circle cx="366" cy="12" r="3" fill="rgba(110,193,228,0.7)"></circle>
+        <circle cx="733" cy="12" r="3" fill="rgba(110,193,228,0.7)"></circle>
+        <circle cx="1100" cy="12" r="4" fill="#FF6B35"></circle>
+      </svg>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="index-stats-grid">
+
+      <article class="index-stat-block">
+        <div class="index-stat-number">25<span class="index-stat-unit">ק״ג</span></div>
+        <h3 class="index-stat-heading">ירדתי בעצמי</h3>
+        <p class="index-stat-desc">לא תיאוריה — ניסיון אישי. עברתי את הדרך הזו בדיוק, נפלתי וקמתי. היום אני יודע מה עובד ומה לא.</p>
+      </article>
+
+      <article class="index-stat-block">
+        <div class="index-stat-number">100<span class="index-stat-unit">%</span></div>
+        <h3 class="index-stat-heading">תוכנית אישית לחלוטין</h3>
+        <p class="index-stat-desc">אין כאן תפריטים גנריים. כל תוכנית אימונים ותזונה נבנית בהתאמה מלאה לגוף, לשגרה ולמטרות שלך.</p>
+      </article>
+
+      <article class="index-stat-block">
+        <div class="index-stat-number">7<span class="index-stat-unit">ימים</span></div>
+        <h3 class="index-stat-heading">זמינות מלאה בוואטסאפ</h3>
+        <p class="index-stat-desc">מעקב יומי, התאמות בזמן אמת, ותמיכה מנטלית לאורך כל הדרך — לא רק באימון.</p>
+      </article>
+
+    </div>
+
+    <!-- Trust Signals Row -->
+    <div class="index-stats-trust-row">
+      <div class="index-trust-divider-line" aria-hidden="true"></div>
+      <ul class="index-trust-signals">
+        <li class="index-trust-item">
+          <span class="index-trust-icon" aria-hidden="true">◈</span>
+          <span class="index-trust-text">תהליך מותאם אישית</span>
+        </li>
+        <li class="index-trust-item">
+          <span class="index-trust-icon" aria-hidden="true">◈</span>
+          <span class="index-trust-text">מעקב ואחריות יומית</span>
+        </li>
+        <li class="index-trust-item">
+          <span class="index-trust-icon" aria-hidden="true">◈</span>
+          <span class="index-trust-text">שינויים תוך כדי תהליך</span>
+        </li>
+        <li class="index-trust-item">
+          <span class="index-trust-icon" aria-hidden="true">◈</span>
+          <span class="index-trust-text">תמיכה ישירה בוואטסאפ</span>
+        </li>
+        <li class="index-trust-item">
+          <span class="index-trust-icon" aria-hidden="true">◈</span>
+          <span class="index-trust-text">תזונה, אימונים ומנטליות</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Bottom Divider: dark navy fades into warm paper -->
+  <div class="index-stats-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 L0,0 L1200,0 L1200,60 Z" fill="var(--bg-light)"></path>
+    </svg>
+  </div>
+
+</section>
+
+<section id="cta" class="index-cta-section" data-layout-spec="בית-cta" dir="rtl">
+  <!-- Texture overlay -->
+  <div class="index-cta-texture" aria-hidden="true"></div>
+
+  <div class="index-cta-container">
+
+    <!-- START side: persuasive copy -->
+    <div class="index-cta-copy">
+      <span class="index-cta-chapter-label">הצעד הראשון</span>
+      <h2 class="index-cta-heading">השאר פרטים עכשיו<br>וקבל שיחת אבחון חינם</h2>
+      <p class="index-cta-sub">אתה לא צריך להבין הכל לבד. שיחה אחת יכולה לעשות סדר — ולהפוך את הבלבול לתוכנית ברורה שאפשר לבצע כבר מחר.</p>
+
+      <div class="index-cta-divider-rule" aria-hidden="true"></div>
+
+      <p class="index-cta-list-intro">בשיחת האבחון נברר יחד:</p>
+      <ul class="index-cta-bullets">
+        <li>
+          <span class="index-cta-bullet-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 8L6.5 11.5L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span>מה המצב הנוכחי שלך ומה עצר אותך עד היום</span>
+        </li>
+        <li>
+          <span class="index-cta-bullet-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 8L6.5 11.5L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span>מה המטרה שלך — ירידה במשקל, בניית גוף, אנרגיה, הכל</span>
+        </li>
+        <li>
+          <span class="index-cta-bullet-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 8L6.5 11.5L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span>מה הצעדים הבאים שמתאימים בדיוק לך</span>
+        </li>
+      </ul>
+
+      <!-- Decorative faded text motif -->
+      <div class="index-cta-bg-text" aria-hidden="true">NO EXCUSES</div>
+    </div>
+
+    <!-- END side: form panel -->
+    <div class="index-cta-form-panel">
+      <div class="index-cta-form-inner">
+        <p class="index-cta-form-heading">מלא פרטים ואחזור אליך תוך 24 שעות</p>
+        <form class="contact-form index-cta-form" novalidate="">
+
+          <div class="index-cta-field">
+            <label for="cta-name">שם מלא</label>
+            <input type="text" id="cta-name" name="full_name" placeholder="ישראל ישראלי" required="" autocomplete="name">
+          </div>
+
+          <div class="index-cta-field">
+            <label for="cta-email">אימייל</label>
+            <input type="email" id="cta-email" name="email" placeholder="your@email.com" required="" autocomplete="email">
+          </div>
+
+          <div class="index-cta-field">
+            <label for="cta-phone">טלפון</label>
+            <input type="tel" id="cta-phone" name="phone" placeholder="05X-XXXXXXX" required="" autocomplete="tel">
+          </div>
+
+          <div class="index-cta-field">
+            <label for="cta-message">מה המטרה שלך?</label>
+            <textarea id="cta-message" name="message" rows="3" placeholder="לרדת במשקל, להיכנס לכושר, לבנות שגרה..."></textarea>
+          </div>
+
+          <div class="privacy-consent">
+            <label class="privacy-consent-label">
+              <input type="checkbox" name="privacy_consent" class="privacy-consent-checkbox" required="">
+              <span>קראתי ואני מסכים/ה ל<a href="/terms" target="_blank">תנאי השימוש</a> ול<a href="/privacy" target="_blank">מדיניות הפרטיות</a></span>
+            </label>
+          </div>
+
+          <button type="submit" class="index-cta-submit">
+            <span>שלח ← קבל שיחת אבחון חינם</span>
+          </button>
+
+          <p class="index-cta-reassurance">ללא התחייבות. שיחה קצרה, תוצאות ברורות.</p>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer" dir="rtl">
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <!-- Column 1: Company Info -->
+      <div class="footer-col footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="/assets/logo.webp" alt="יהב ברזני" class="logo">
+        </div>
+        <p class="footer-tagline">מאמן כושר ובריאות — מחזירים את המשמעת, בונים את הגוף, משנים את החיים.</p>
+        <div class="footer-social">
+          <a href="[facebook_handle]" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="[instagram_handle]" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="[whatsapp_handle]" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="footer-col footer-links">
+        <h4 class="footer-heading"><span class="heading-accent"></span>ניווט מהיר</h4>
+        <ul class="footer-nav">
+          <li><a href="#problems">האתגרים</a></li>
+          <li><a href="#services">שירותים</a></li>
+          <li><a href="#about">אודות</a></li>
+          <li><a href="#success-stories">סיפורי הצלחה</a></li>
+          <li><a href="#stats">מספרים</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Contact -->
+      <div class="footer-col footer-contact-col">
+        <h4 class="footer-heading"><span class="heading-accent"></span>צור קשר</h4>
+        <ul class="footer-contact">
+          <li>
+            <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+            <span class="contact-text"><a href="mailto:[business_email]">[business_email]</a></span>
+          </li>
+          <li>
+            <span class="contact-icon"><i class="fas fa-phone"></i></span>
+            <span class="contact-text"><a href="tel:[business_phone]">[business_phone]</a></span>
+          </li>
+          <li><a href="/"><span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+            <span class="contact-text">[business_address]</span></a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: CTA Block -->
+      <div class="footer-col footer-cta-col">
+        <h4 class="footer-heading"><span class="heading-accent"></span>מוכן להתחיל?</h4>
+        <p class="footer-cta-text">אל תחכה עוד. הצעד הראשון מתחיל כאן.</p>
+        <a href="#services" class="footer-cta-btn">קבל פרטים</a>
+      </div>
+
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 יהב ברזני. כל הזכויות שמורות.</p>
+      <div class="footer-legal">
+        <a href="/privacy">מדיניות פרטיות</a>
+        <span class="legal-sep">|</span>
+        <a href="/terms">תנאי שימוש</a>
+        <span class="legal-sep">|</span>
+        <a href="/accessibility">נגישות</a>
+        <span class="legal-sep">|</span>
+        <a href="https://zappy5.com" target="_blank" class="zappy-attribution">נוצר באמצעות Zappy</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+  
+  <a href="https://wa.me/[whatsapp_handle]" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  <div data-integration="accessibility:toolbar"></div>
+
+    <script src="/script.js"></script>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+
+    <script id="zappy-navbar-scroll-effect">
+    (function(){
+      var nb=document.querySelector('nav.navbar,.navbar:not(.zappy-catalog-menu)');
+      var cm=document.querySelector('.zappy-catalog-menu,#zappy-catalog-menu');
+      if(!nb)return;
+      var fb='rgba(247,244,238,0.85)';
+      var th=60;
+      var rs=getComputedStyle(document.documentElement);
+      var td=rs.getPropertyValue('--text-dark').trim()||'#1a1a1a';
+      var tl=rs.getPropertyValue('--text-light').trim()||'#ffffff';
+      var st=true?td:tl;
+      nb.style.transition='background 0.3s ease,backdrop-filter 0.3s ease,-webkit-backdrop-filter 0.3s ease,box-shadow 0.3s ease';
+      if(cm)cm.style.transition='background 0.3s ease,backdrop-filter 0.3s ease,-webkit-backdrop-filter 0.3s ease';
+      var neSel='a,.navbar-brand,.navbar-brand a,.dropdown-toggle,.mobile-toggle,.phone-header-btn,.mobile-hamburger-btn,.mobile-close-btn,.mobile-submenu-toggle,.nav-link';
+      var skipCls=['cart-link','login-link','nav-search-toggle','search-toggle'];
+      function sTC(c,clr){var els=c.querySelectorAll(neSel);for(var i=0;i<els.length;i++){var sk=false;if(els[i].closest('.sub-menu')||els[i].closest('.dropdown-menu')){sk=true;}for(var j=0;j<skipCls.length;j++){if(els[i].classList.contains(skipCls[j])){sk=true;break;}}if(!sk)els[i].style.setProperty('color',clr,'important');}}
+      function cTC(c){var els=c.querySelectorAll(neSel);for(var i=0;i<els.length;i++){if(els[i].closest('.sub-menu')||els[i].closest('.dropdown-menu'))continue;els[i].style.removeProperty('color');}}
+      function applyScrolled(){
+        nb.classList.add('scrolled');
+        if(window.innerWidth>768){
+          nb.style.setProperty('--frosted-text',st);
+          nb.style.setProperty('background-image','none','important');
+          nb.style.setProperty('background-color',fb,'important');
+          nb.style.backdropFilter='blur(12px)';nb.style.webkitBackdropFilter='blur(12px)';nb.style.boxShadow='0 2px 16px rgba(0,0,0,0.12)';
+          sTC(nb,st);
+        }
+        if(cm){cm.classList.add('scrolled');if(window.innerWidth>768){cm.style.setProperty('background',fb,'important');cm.style.setProperty('backdrop-filter','blur(12px)','important');cm.style.setProperty('-webkit-backdrop-filter','blur(12px)','important');sTC(cm,st);}}
+      }
+      function onS(){
+        if(window._zappyNavNoDarkHero) return;
+        if(window.innerWidth<=768){nb.classList.remove('scrolled');cTC(nb);if(cm){cm.classList.remove('scrolled');cTC(cm);}return;}
+        var y=window.scrollY||window.pageYOffset;
+        if(y>th){
+          nb.classList.add('scrolled');nb.style.setProperty('background-color',fb,'important');nb.style.setProperty('background-image','none','important');
+          nb.style.setProperty('--frosted-text',st);nb.style.backdropFilter='blur(12px)';nb.style.webkitBackdropFilter='blur(12px)';nb.style.boxShadow='0 2px 16px rgba(0,0,0,0.12)';
+          sTC(nb,st);
+          if(cm){cm.classList.add('scrolled');cm.style.setProperty('background',fb,'important');cm.style.setProperty('backdrop-filter','blur(12px)','important');cm.style.setProperty('-webkit-backdrop-filter','blur(12px)','important');sTC(cm,st);}
+        }else{
+          nb.classList.remove('scrolled');nb.style.setProperty('background-color','transparent','important');nb.style.removeProperty('background-image');
+          nb.style.removeProperty('--frosted-text');nb.style.backdropFilter='none';nb.style.webkitBackdropFilter='none';nb.style.boxShadow='none';
+          cTC(nb);
+          if(cm){cm.classList.remove('scrolled');cm.style.setProperty('background','transparent','important');cm.style.setProperty('backdrop-filter','none','important');cm.style.setProperty('-webkit-backdrop-filter','none','important');cTC(cm);}
+        }
+      }
+      function sLum(rv,gv,bv){rv/=255;gv/=255;bv/=255;rv=rv<=0.03928?rv/12.92:Math.pow((rv+0.055)/1.055,2.4);gv=gv<=0.03928?gv/12.92:Math.pow((gv+0.055)/1.055,2.4);bv=bv<=0.03928?bv/12.92:Math.pow((bv+0.055)/1.055,2.4);return 0.2126*rv+0.7152*gv+0.0722*bv;}
+      window.addEventListener('scroll',onS,{passive:true});
+      window.addEventListener('resize',onS,{passive:true});
+      onS();
+      var heroEl=document.querySelector('section[class*="hero"],[data-hero-type],main>section:first-child');
+      var hasDH=false;
+      if(heroEl){var hCs=getComputedStyle(heroEl);var hBI=hCs.backgroundImage;if(hBI&&hBI!=='none'){if(hBI.indexOf('url(')!==-1){var hM2=hCs.backgroundColor.match(/\d+/g);if(hM2&&hM2.length>=3){hasDH=sLum(parseInt(hM2[0]),parseInt(hM2[1]),parseInt(hM2[2]))<0.4;}else{hasDH=true;}}else if(hBI.indexOf('gradient')!==-1){var cM=hBI.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g);if(cM&&cM.length>0){var tLm=0;for(var ci=0;ci<cM.length;ci++){var pts=cM[ci].match(/\d+/g);tLm+=sLum(parseInt(pts[0]),parseInt(pts[1]),parseInt(pts[2]));}hasDH=(tLm/cM.length)<0.4;}else{hasDH=true;}}else{hasDH=true;}}else{var hM=hCs.backgroundColor.match(/\d+/g);if(hM&&hM.length>=3){hasDH=sLum(parseInt(hM[0]),parseInt(hM[1]),parseInt(hM[2]))<0.4;}}}
+      if(!hasDH){window.removeEventListener('scroll',onS);window.removeEventListener('resize',onS);applyScrolled();window._zappyNavNoDarkHero=true;}
+    })();
+    </script>
+</body>
+</html>
